@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VITRIX TG PROXY — Подключение за прокси в 1 клик</title>
+
+    <!-- Favicons -->
+    <link rel="icon" href="favicon/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="favicon/favicon-96x96.png"
+      sizes="96x96"
+      type="image/png"
+    />
+    <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="favicon/site.webmanifest" />
+
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Global animated background -->
+    <div class="global-background">
+      <div class="shape shape--1"></div>
+      <div class="shape shape--2"></div>
+      <div class="shape shape--3"></div>
+    </div>
+
+    <header class="header">
+      <div class="container">
+        <div class="header__content">
+          <a href="https://t.me/vitrix_vpn" class="logo">VITRIX VPN</a>
+          <div class="header__actions">
+            <button
+              id="theme-toggle"
+              class="theme-toggle"
+              aria-label="Переключить тему"
+            >
+              <svg
+                class="theme-toggle__icon theme-toggle__icon--sun"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="10"
+                  cy="10"
+                  r="4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <line
+                  x1="10"
+                  y1="1"
+                  x2="10"
+                  y2="3"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="10"
+                  y1="17"
+                  x2="10"
+                  y2="19"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="19"
+                  y1="10"
+                  x2="17"
+                  y2="10"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="3"
+                  y1="10"
+                  x2="1"
+                  y2="10"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="16.364"
+                  y1="3.636"
+                  x2="14.95"
+                  y2="5.05"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="5.05"
+                  y1="14.95"
+                  x2="3.636"
+                  y2="16.364"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="16.364"
+                  y1="16.364"
+                  x2="14.95"
+                  y2="14.95"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="5.05"
+                  y1="5.05"
+                  x2="3.636"
+                  y2="3.636"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <svg
+                class="theme-toggle__icon theme-toggle__icon--moon"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M17 10.5C16.1 13.7 13.1 16 9.5 16C5.4 16 2 12.6 2 8.5C2 4.9 4.3 1.9 7.5 1C7.2 1.6 7 2.3 7 3C7 6.3 9.7 9 13 9C13.7 9 14.4 8.8 15 8.5C15.6 9.1 16.4 9.7 17 10.5Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <nav class="nav">
+              <input type="checkbox" id="nav-toggle" class="nav__toggle" />
+              <label for="nav-toggle" class="nav__burger">
+                <span></span>
+                <span></span>
+                <span></span>
+              </label>
+              <label for="nav-toggle" class="nav__overlay"></label>
+              <div class="nav__menu">
+                <label for="nav-toggle" class="nav__close">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M18 6L6 18M6 6L18 18"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </label>
+                <ul class="nav__list">
+                  <li>
+                    <a href="#connection" class="nav__link">Подключение</a>
+                  </li>
+                  <li><a href="#about" class="nav__link">О прокси</a></li>
+                  <li><a href="#vpn" class="nav__link">VPN</a></li>
+                  <li><a href="#faq" class="nav__link">FAQ</a></li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="connection" class="hero">
+        <div class="container">
+          <div class="hero__content">
+            <h1 class="hero__title">Telegram без блокировок</h1>
+            <p class="hero__subtitle">
+              Бесплатный MTProxy — подключается в одно нажатие прямо из
+              Telegram.
+            </p>
+            <div class="hero__buttons">
+              <a
+                href="tg://proxy?server=de01.vitrix.me&port=8443&secret=ddecb984da82cc014e21969562030d74b9"
+                class="btn btn--primary"
+                >Подключить прокси</a
+              >
+              <button
+                id="copy-link-btn"
+                class="btn btn--primary"
+                data-link="tg://proxy?server=de01.vitrix.me&port=8443&secret=ddecb984da82cc014e21969562030d74b9"
+              >
+                Скопировать ссылку
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <div class="container">
+          <div class="cards">
+            <div class="card fade-in">
+              <h3 class="card__title">Подключение</h3>
+              <h4 class="card__subtitle">Три шага</h4>
+              <div class="card__text">
+                <p>
+                  <strong>1. </strong>Нажмите «Подключить прокси» — откроется
+                  Telegram
+                </p>
+                <p>
+                  <strong>2. </strong>Во всплывающем окне нажмите «Подключиться»
+                </p>
+                <p>
+                  <strong>3. </strong>Готово. Проверить статус: Настройки →
+                  Данные и память → Прокси
+                </p>
+              </div>
+            </div>
+            <div class="card fade-in">
+              <h3 class="card__title">О прокси</h3>
+              <h4 class="card__subtitle">Что такое MTProxy</h4>
+              <div class="card__text">
+                <p>
+                  Протокол, который придумала команда Telegram для обхода
+                  блокировок. Встроен прямо в приложение — ничего устанавливать
+                  не нужно.
+                </p>
+                <p>
+                  Через прокси идёт только Telegram — браузер и всё остальное
+                  работает как обычно, напрямую.
+                </p>
+              </div>
+            </div>
+            <div class="card fade-in">
+              <h3 class="card__title">Когда пригодится</h3>
+              <h4 class="card__subtitle">Ситуации</h4>
+              <div class="card__text">
+                <p>
+                  Провайдер режет Telegram. Корпоративная или университетская
+                  сеть блокирует мессенджеры. Летите в страну, где Telegram
+                  ограничен.
+                </p>
+                <p>
+                  Или просто подключите на всякий случай — если прямое
+                  соединение пропадёт, прокси уже будет настроен.
+                </p>
+              </div>
+            </div>
+            <div class="card fade-in">
+              <h3 class="card__title">Безопасность</h3>
+              <h4 class="card__subtitle">Что видит прокси</h4>
+              <div class="card__text">
+                <p>
+                  Только зашифрованный поток данных. Сообщения, медиа, звонки —
+                  всё шифруется на вашем устройстве до отправки. Прочитать
+                  содержимое технически невозможно.
+                </p>
+                <p>
+                  Секретные чаты защищены дополнительно — там end-to-end
+                  шифрование, которое не видят даже серверы самого Telegram.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vpn" class="vpn-promo">
+        <div class="container">
+          <div class="vpn-promo__content fade-in">
+            <h3 class="vpn-promo__title">Нужно больше?</h3>
+            <h2 class="vpn-promo__brand">VITRIX VPN</h2>
+            <p class="vpn-promo__desc">
+              MTProxy — только для Telegram. Если нужен доступ ко всему
+              интернету — сайтам, приложениям, стримам — есть полноценный VPN.
+            </p>
+            <a
+              href="https://t.me/vitrix_vpn_bot"
+              class="btn btn--primary"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Перейти к VPN</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq">
+        <div class="container">
+          <h2 class="section__title">Часто задаваемые вопросы</h2>
+          <div class="accordion">
+            <div class="accordion__item fade-in">
+              <input type="checkbox" id="faq-1" class="accordion__toggle" />
+              <label for="faq-1" class="accordion__question">
+                <span>Это точно бесплатно?</span>
+                <span class="accordion__icon">+</span>
+              </label>
+              <div class="accordion__answer">
+                <p>
+                  Да. Прокси работает на инфраструктуре VITRIX VPN. Денег не
+                  берём.
+                </p>
+              </div>
+            </div>
+            <div class="accordion__item fade-in">
+              <input type="checkbox" id="faq-2" class="accordion__toggle" />
+              <label for="faq-2" class="accordion__question">
+                <span>Чем отличается от VPN?</span>
+                <span class="accordion__icon">+</span>
+              </label>
+              <div class="accordion__answer">
+                <p>
+                  VPN шифрует весь трафик — браузер, приложения, всё. MTProxy
+                  работает только внутри Telegram. Не жрёт батарею, не замедляет
+                  интернет, не требует отдельного приложения.
+                </p>
+              </div>
+            </div>
+            <div class="accordion__item fade-in">
+              <input type="checkbox" id="faq-3" class="accordion__toggle" />
+              <label for="faq-3" class="accordion__question">
+                <span>Прокси видит мои сообщения?</span>
+                <span class="accordion__icon">+</span>
+              </label>
+              <div class="accordion__answer">
+                <p>
+                  Нет. Сообщения шифруются на устройстве до отправки. Прокси
+                  пропускает зашифрованный поток — прочитать содержимое
+                  невозможно.
+                </p>
+              </div>
+            </div>
+            <div class="accordion__item fade-in">
+              <input type="checkbox" id="faq-4" class="accordion__toggle" />
+              <label for="faq-4" class="accordion__question">
+                <span>Как отключить?</span>
+                <span class="accordion__icon">+</span>
+              </label>
+              <div class="accordion__answer">
+                <p>
+                  Настройки Telegram → Данные и память → Прокси. Выключается в
+                  два тапа.
+                </p>
+              </div>
+            </div>
+            <div class="accordion__item fade-in">
+              <input type="checkbox" id="faq-5" class="accordion__toggle" />
+              <label for="faq-5" class="accordion__question">
+                <span>Почему мы предоставляем прокси бесплатно?</span>
+                <span class="accordion__icon">+</span>
+              </label>
+              <div class="accordion__answer">
+                <p>
+                  Мы предоставляем прокси бесплатно, в первую очередь для
+                  привлечения новых пользователей, и для подтверждения нашей
+                  стабильности. А так же для доступка к нашему боту в телеграмм
+                  для тех, кто хочет приобрести стабильный VPN.
+                </p>
+              </div>
+            </div>
+            <div class="accordion__item fade-in">
+              <input type="checkbox" id="faq-6" class="accordion__toggle" />
+              <label for="faq-6" class="accordion__question">
+                <span
+                  >Нужно ли использовать прокси если я уже использую VPN?</span
+                >
+                <span class="accordion__icon">+</span>
+              </label>
+              <div class="accordion__answer">
+                <p>
+                  Нет, не нужно. Прокси и VPN — это разные сервисы. Прокси
+                  работает только внутри Telegram, VPN — весь интернет. Если у
+                  вас уже есть VPN, то прокси вам не нужен.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__content">
+          <a
+            href="https://t.me/vitrix_support_bot"
+            class="btn btn--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Поддержка</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
